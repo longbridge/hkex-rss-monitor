@@ -12,15 +12,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: navi-language/setup-navi@v1
+      - uses: oven-sh/setup-bun@v2
         with:
-          navi-version: v0.16.0
+          bun-version: latest
+      - run: bun install --frozen-lockfile
       - name: Perform
         env:
           CI: 1
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
         run: |
-          navi run
+          bun run start
           git config --global user.name "RSS Bot"
           git config --global user.email "rss-bot@longbridge-inc.com"
           timestamp=$(date -u)
