@@ -4,16 +4,32 @@ A RSS monitor for HKEX news.
 
 ## Development
 
-Install [Navi](https://navi-lang.org/installation) first.
+Install [Bun](https://bun.sh) first.
 
 ```bash
-$ curl -sSL https://navi-lang.org/install | bash -s -- nightly
+$ curl -fsSL https://bun.sh/install | bash
+```
+
+Install dependencies:
+
+```bash
+$ bun install
 ```
 
 Run script:
 
 ```bash
-$ navi run
+$ bun run start
+```
+
+Without `CI` set, new items are printed to stdout instead of being sent to Slack.
+Set `SLACK_WEBHOOK_URL` and `CI=1` to actually send notifications.
+
+Run tests and typecheck:
+
+```bash
+$ bun test
+$ bun run typecheck
 ```
 
 ## License

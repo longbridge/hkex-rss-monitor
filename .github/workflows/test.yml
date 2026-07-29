@@ -7,9 +7,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: navi-language/setup-navi@v1
+      - uses: oven-sh/setup-bun@v2
         with:
-          navi-version: v0.16.0
-      - env:
-          SLACK_WEBHOOK_URL: test-key
-        run: navi test
+          bun-version: latest
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun test
