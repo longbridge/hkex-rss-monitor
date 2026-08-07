@@ -2,7 +2,7 @@ name: Run
 on:
   schedule:
     # At every 120th minute.
-    - cron: "*/120 * * * *"
+    # - cron: "*/120 * * * *"
   push:
     branches:
       - main
